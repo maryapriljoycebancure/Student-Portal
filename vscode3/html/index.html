@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DLSJBC Student Portal</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <input type="checkbox" id="toggle" class="screen-toggle">
+
+  <input type="radio" id="dashboard" name="panel" class="panel-toggle" checked>
+  <input type="radio" id="grades" name="panel" class="panel-toggle">
+  <input type="radio" id="curriculum" name="panel" class="panel-toggle">
+  <input type="radio" id="schedule" name="panel" class="panel-toggle">
+  <input type="radio" id="announcements" name="panel" class="panel-toggle">
+  <input type="radio" id="account" name="panel" class="panel-toggle">
+
+  <section class="login-page">
+    <div class="login-card">
+      <h2>DLSJBC Login</h2>
+      <input type="text" id="usernameInput" placeholder="Username">
+      <input type="password" id="passwordInput" placeholder="Password">
+      <button type="button" class="btn-login" id="loginBtn">Login</button>
+      <p class="login-hint">Use admin for edit access. Other usernames are student accounts.</p>
+    </div>
+  </section>
+
+  <section class="dashboard-page">
+    <aside class="sidebar">
+      <div class="logo-frame image-picker" id="logoFrame" role="button" tabindex="0" aria-label="Choose DLSJBC logo">
+        <img id="logoImg" src="../download.jpg" alt="DLSJBC Logo">
+      </div>
+      <label for="logoInput" class="sr-only">Upload DLSJBC logo</label>
+      <input type="file" id="logoInput" class="image-input" accept="image/*" aria-label="Upload DLSJBC logo">
+      <h2>DLSJBC Student Portal</h2>
+      <label for="dashboard">Dashboard</label>
+      <label for="grades">Grades</label>
+      <label for="curriculum">Curriculum Overview</label>
+      <label for="schedule">Schedule</label>
+      <label for="announcements">Announcements</label>
+      <label for="account">Account Summary</label>
+      <label for="toggle" class="btn logout-btn">Logout</label>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div class="welcome">Welcome back, <span id="welcomeName">Juan Dela Cruz</span>!</div>
+        <div class="role-badge" id="roleBadge">Student View</div>
+        <button type="button" class="btn edit-btn" id="editModeBtn" hidden>Edit</button>
+      </div>
+
+      <div class="student-profile">
+        <img id="studentImg" class="student-photo editable-photo image-picker" src="../student_placeholder.jpg" alt="Student Photo">
+        <input type="file" id="photoInput" class="image-input" accept="image/*">
+        <div class="profile-info" contenteditable="true">
+          <p><strong>Student ID:</strong> <span id="studentIdValue">23-01567</span></p>
+          <p><strong>Name:</strong> <span id="studentNameValue">Juan Dela Cruz</span></p>
+          <p><strong>Course:</strong> <span id="studentCourseValue">BSIT</span></p>
+          <p><strong>Year Level:</strong> <span id="studentYearValue">4th Year</span></p>
+          <p><strong>Academic Year:</strong> <span id="studentAcademicYearValue">2025-2026</span></p>
+        </div>
+      </div>
+
+      <div id="dashboard-panel" class="panel">
+        <h3>Dashboard Cards</h3>
+        <div class="cards">
+          <div class="card gpa" contenteditable="true">
+            <h3>GPA</h3>
+            <p>1.25</p>
+          </div>
+          <div class="card announcements" contenteditable="true">
+            <h3>Announcements</h3>
+            <p id="announcementsCount">3</p>
+          </div>
+          <div class="card balance" contenteditable="true">
+            <h3>Remaining Balance</h3>
+            <p id="dashboardBalance">18,436.60</p>
+          </div>
+        </div>
+      </div>
+
+      <div id="grades-panel" class="panel">
+        <h3>Student Grades</h3>
+        <div class="semester-grid">
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 1 - Semester 1</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Understanding the Self</td><td>3</td><td><span class="grade grade-green">2.5</span></td></tr>
+                  <tr><td>Mathematics in the Modern World</td><td>3</td><td><span class="grade grade-green">2.0</span></td></tr>
+                  <tr><td>Introduction to Computing</td><td>3</td><td><span class="grade grade-green">2.8</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 1 - Semester 2</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Readings in Philippine History</td><td>3</td><td><span class="grade grade-green">2.5</span></td></tr>
+                  <tr><td>Purposive Communication</td><td>3</td><td><span class="grade grade-green">2.0</span></td></tr>
+                  <tr><td>Intermediate Programming</td><td>3</td><td><span class="grade grade-red">3.5</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 1 - Semester 3</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Computer Programming 1</td><td>3</td><td><span class="grade grade-green">2.3</span></td></tr>
+                  <tr><td>Discrete Structures 1</td><td>3</td><td><span class="grade grade-green">2.7</span></td></tr>
+                  <tr><td>Physical Education 1</td><td>2</td><td><span class="grade grade-green">1.8</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 2 - Semester 1</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Filipino sa Ibat Ibang Disiplina</td><td>3</td><td><span class="grade grade-green">2.5</span></td></tr>
+                  <tr><td>Fundamentals of Networking</td><td>3</td><td><span class="grade grade-red">3.2</span></td></tr>
+                  <tr><td>System Analysis & Design</td><td>3</td><td><span class="grade grade-green">2.8</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 2 - Semester 2</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Integrative Programming & Technologies 1</td><td>3</td><td><span class="grade grade-green">2.5</span></td></tr>
+                  <tr><td>Information Management</td><td>3</td><td><span class="grade grade-green">2.8</span></td></tr>
+                  <tr><td>Life, Works & Writings of Rizal</td><td>3</td><td><span class="grade grade-red">3.5</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 2 - Semester 3</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Data Structures and Algorithms</td><td>3</td><td><span class="grade grade-green">2.6</span></td></tr>
+                  <tr><td>Object-Oriented Programming</td><td>3</td><td><span class="grade grade-green">2.4</span></td></tr>
+                  <tr><td>Computer Networking 1</td><td>3</td><td><span class="grade grade-red">3.4</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 3 - Semester 1</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Science, Technology & Society</td><td>3</td><td><span class="grade grade-red">3.5</span></td></tr>
+                  <tr><td>Living in the IT Era</td><td>3</td><td><span class="grade grade-green">2.5</span></td></tr>
+                  <tr><td>Information Assurance and Security 1</td><td>3</td><td><span class="grade grade-green">2.8</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 3 - Semester 2</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Software Engineering</td><td>3</td><td><span class="grade grade-green">2.8</span></td></tr>
+                  <tr><td>Integrative Programming & Technologies 2</td><td>3</td><td><span class="grade grade-red">3.5</span></td></tr>
+                  <tr><td>Computer Networking 2</td><td>3</td><td><span class="grade grade-green">2.5</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 3 - Semester 3</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Capstone Project 1</td><td>3</td><td><span class="grade grade-green">2.4</span></td></tr>
+                  <tr><td>Research Methods in IT</td><td>3</td><td><span class="grade grade-green">2.9</span></td></tr>
+                  <tr><td>Professional Ethics in Computing</td><td>3</td><td><span class="grade grade-green">2.2</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 4 - Semester 1</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th><th>Grade</th></tr></thead>
+                <tbody>
+                  <tr><td>Capstone Project 2</td><td>3</td><td><span class="grade grade-green">2.3</span></td></tr>
+                  <tr><td>Practicum / Internship</td><td>6</td><td><span class="grade grade-green">2.0</span></td></tr>
+                  <tr><td>Information Assurance and Security 2</td><td>3</td><td><span class="grade grade-green">2.7</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="curriculum-panel" class="panel">
+        <h3>Curriculum Overview</h3>
+        <div class="semester-grid">
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 1 - Semester 1</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th></tr></thead>
+                <tbody>
+                  <tr><td>Understanding the Self</td><td>3</td></tr>
+                  <tr><td>Mathematics in the Modern World</td><td>3</td></tr>
+                  <tr><td>Introduction to Computing</td><td>3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 1 - Semester 2</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th></tr></thead>
+                <tbody>
+                  <tr><td>Readings in Philippine History</td><td>3</td></tr>
+                  <tr><td>Purposive Communication</td><td>3</td></tr>
+                  <tr><td>Intermediate Programming</td><td>3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 1 - Semester 3</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th></tr></thead>
+                <tbody>
+                  <tr><td>Computer Programming 1</td><td>3</td></tr>
+                  <tr><td>Discrete Structures 1</td><td>3</td></tr>
+                  <tr><td>Physical Education 1</td><td>2</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 2 - Semester 1</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th></tr></thead>
+                <tbody>
+                  <tr><td>Filipino sa Ibat Ibang Disiplina</td><td>3</td></tr>
+                  <tr><td>Fundamentals of Networking</td><td>3</td></tr>
+                  <tr><td>System Analysis & Design</td><td>3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 2 - Semester 2</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th></tr></thead>
+                <tbody>
+                  <tr><td>Integrative Programming & Technologies 1</td><td>3</td></tr>
+                  <tr><td>Information Management</td><td>3</td></tr>
+                  <tr><td>Life, Works & Writings of Rizal</td><td>3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 2 - Semester 3</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th></tr></thead>
+                <tbody>
+                  <tr><td>Data Structures and Algorithms</td><td>3</td></tr>
+                  <tr><td>Object-Oriented Programming</td><td>3</td></tr>
+                  <tr><td>Computer Networking 1</td><td>3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 3 - Semester 1</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th></tr></thead>
+                <tbody>
+                  <tr><td>Science, Technology & Society</td><td>3</td></tr>
+                  <tr><td>Living in the IT Era</td><td>3</td></tr>
+                  <tr><td>Information Assurance and Security 1</td><td>3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 3 - Semester 2</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th></tr></thead>
+                <tbody>
+                  <tr><td>Software Engineering</td><td>3</td></tr>
+                  <tr><td>Integrative Programming & Technologies 2</td><td>3</td></tr>
+                  <tr><td>Computer Networking 2</td><td>3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 3 - Semester 3</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th></tr></thead>
+                <tbody>
+                  <tr><td>Capstone Project 1</td><td>3</td></tr>
+                  <tr><td>Research Methods in IT</td><td>3</td></tr>
+                  <tr><td>Professional Ethics in Computing</td><td>3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="semester-block" contenteditable="true">
+            <div class="table-title">Year 4 - Semester 1</div>
+            <div class="table-wrap">
+              <table class="grades-table">
+                <thead><tr><th>Subject</th><th>Units</th></tr></thead>
+                <tbody>
+                  <tr><td>Capstone Project 2</td><td>3</td></tr>
+                  <tr><td>Practicum / Internship</td><td>6</td></tr>
+                  <tr><td>Information Assurance and Security 2</td><td>3</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="schedule-panel" class="panel">
+        <h3>My Schedule</h3>
+        <div class="schedule-meta">
+          <span>Year 4</span>
+          <span>Semester 1</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Day</th>
+                <th>Subject</th>
+                <th>Room</th>
+                <th>Teacher</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>07:30-08:30</td>
+                <td>Monday</td>
+                <td>General Math</td>
+                <td>A204</td>
+                <td>Mr. Villanueva</td>
+              </tr>
+              <tr>
+                <td>08:30-09:30</td>
+                <td>Tuesday</td>
+                <td>English</td>
+                <td>A205</td>
+                <td>Ms. Reyes</td>
+              </tr>
+              <tr>
+                <td>09:45-10:45</td>
+                <td>Wednesday</td>
+                <td>Chemistry</td>
+                <td>B301</td>
+                <td>Mr. Marcelo</td>
+              </tr>
+              <tr>
+                <td>10:45-11:45</td>
+                <td>Thursday</td>
+                <td>Physical Education</td>
+                <td>GYM</td>
+                <td>Mr. Santos</td>
+              </tr>
+              <tr>
+                <td>12:45-01:45</td>
+                <td>Friday</td>
+                <td>Computer Science</td>
+                <td>C201</td>
+                <td>Ms. Gomez</td>
+              </tr>
+              <tr>
+                <td>01:45-02:45</td>
+                <td>Friday</td>
+                <td>Research</td>
+                <td>A206</td>
+                <td>Ms. Dela Cruz</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <button type="button" class="btn schedule-btn" id="previousScheduleBtn">View Previous Schedule</button>
+
+        <div class="previous-schedule" id="previousSchedule" hidden>
+          <h3>Previous Schedule</h3>
+          <div class="schedule-meta">
+            <span>Year 3</span>
+            <span>Semester 3</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Day</th>
+                  <th>Subject</th>
+                  <th>Room</th>
+                  <th>Teacher</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>07:30-08:30</td>
+                  <td>Monday</td>
+                  <td>Capstone Project 1</td>
+                  <td>C204</td>
+                  <td>Ms. Dela Cruz</td>
+                </tr>
+                <tr>
+                  <td>08:30-09:30</td>
+                  <td>Tuesday</td>
+                  <td>Research Methods in IT</td>
+                  <td>A207</td>
+                  <td>Dr. Navarro</td>
+                </tr>
+                <tr>
+                  <td>09:45-10:45</td>
+                  <td>Wednesday</td>
+                  <td>Professional Ethics in Computing</td>
+                  <td>B105</td>
+                  <td>Mr. Ramos</td>
+                </tr>
+                <tr>
+                  <td>11:00-12:00</td>
+                  <td>Thursday</td>
+                  <td>Information Assurance and Security 1</td>
+                  <td>LAB 2</td>
+                  <td>Ms. Santos</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="announcements-panel" class="panel">
+        <h3>Announcements</h3>
+        <div class="stacked-copy" contenteditable="true">
+          <p class="announcement-item">Foundation Day Celebration - May 30</p>
+          <p class="announcement-item">Midterm Examinations - May 26-30</p>
+          <p class="announcement-item">Lasallian Youth Camp - Summer</p>
+        </div>
+      </div>
+
+      <div id="account-panel" class="panel">
+        <h3>Statement of Account</h3>
+
+        <div class="soa-meta">
+          <div>
+            <p><strong>Name:</strong> <span id="soaName">Juan Dela Cruz</span></p>
+            <p><strong>ID Number:</strong> <span id="soaStudentId">23-01567</span></p>
+            <p><strong>Status:</strong> Enrolled</p>
+          </div>
+          <div>
+            <p><strong>Course:</strong> <span id="soaCourse">BSIT</span></p>
+            <p><strong>Year:</strong> <span id="soaYear">4th Year</span></p>
+            <p><strong>Semester:</strong> 1st Semester</p>
+          </div>
+          <div>
+            <p><strong>Academic Year:</strong> <span id="soaAcademicYear">2025-2026</span></p>
+            <p><strong>Statement Date:</strong> May 23, 2026</p>
+            <p><strong>Copy:</strong> Student</p>
+          </div>
+        </div>
+
+        <div class="soa-grid">
+          <div class="statement-section">
+            <div class="table-title">Subjects</div>
+            <div class="table-wrap">
+              <table class="statement-table compact-table">
+                <thead>
+                  <tr><th>Code</th><th>Units</th><th>Amount</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>CAP401</td><td>3</td><td>3,600.00</td></tr>
+                  <tr><td>PRAC401</td><td>6</td><td>7,200.00</td></tr>
+                  <tr><td>IAS402</td><td>3</td><td>3,600.00</td></tr>
+                  <tr><td>ETH401</td><td>3</td><td>3,600.00</td></tr>
+                  <tr><td>ELEC401</td><td>3</td><td>3,600.00</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><th>Total Units</th><td>18</td><td>21,600.00</td></tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="statement-section">
+            <div class="table-title">Misc Fees</div>
+            <div class="table-wrap">
+              <table class="statement-table compact-table">
+                <tbody>
+                  <tr><th>Affiliation Fee</th><td>150.00</td></tr>
+                  <tr><th>Exam Supply</th><td>100.00</td></tr>
+                  <tr><th>Publication</th><td>100.00</td></tr>
+                  <tr><th>Student Council</th><td>25.00</td></tr>
+                  <tr><th>Custodial Fee</th><td>100.00</td></tr>
+                  <tr><th>PRISAA Fee</th><td>200.00</td></tr>
+                  <tr><th>Energy Fee</th><td>400.00</td></tr>
+                  <tr><th>TADICSA Fee</th><td>100.00</td></tr>
+                  <tr class="summary-row"><th>Total</th><td>1,175.00</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="statement-section">
+            <div class="table-title">Other Fees</div>
+            <div class="table-wrap">
+              <table class="statement-table compact-table">
+                <tbody>
+                  <tr><th>Library Fee</th><td>306.65</td></tr>
+                  <tr><th>Medical/Dental</th><td>183.69</td></tr>
+                  <tr><th>Student Activity</th><td>107.60</td></tr>
+                  <tr><th>Utilities Fee</th><td>111.90</td></tr>
+                  <tr><th>Registration</th><td>300.00</td></tr>
+                  <tr><th>Athletic Fee</th><td>108.72</td></tr>
+                  <tr><th>Audio Visual Fee</th><td>161.40</td></tr>
+                  <tr><th>Counselling Fee</th><td>245.93</td></tr>
+                  <tr><th>Development Fee</th><td>335.71</td></tr>
+                  <tr class="summary-row"><th>Total</th><td>1,861.60</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="statement-section">
+            <div class="table-title">Summary</div>
+            <div class="table-wrap">
+              <table class="statement-table compact-table">
+                <tbody>
+                  <tr><th>Total Tuition</th><td>21,600.00</td></tr>
+                  <tr><th>Laboratory Fees</th><td>1,800.00</td></tr>
+                  <tr><th>Misc. Fees</th><td>1,175.00</td></tr>
+                  <tr><th>Other Fees</th><td>1,861.60</td></tr>
+                  <tr class="assessment-row"><th>Total Assessment</th><td>26,436.60</td></tr>
+                  <tr><th>Partial Payment</th><td>8,000.00</td></tr>
+                  <tr class="balance-row"><th>Total Balance</th><td id="soaTotalBalance">18,436.60</td></tr>
+                  <tr><th>Midterm Due</th><td>9,218.30</td></tr>
+                  <tr><th>Final Due</th><td>9,218.30</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="statement-summary">
+          <p><strong>AY 2025-2026, Year 4 - 1st Semester.</strong> Statement of Account as of May 23, 2026.</p>
+          <p><strong>Prepared by:</strong> Student Accounts Office</p>
+          <p><strong>Verified by:</strong> Finance Director</p>
+        </div>
+      </div>
+    </main>
+  </section>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
